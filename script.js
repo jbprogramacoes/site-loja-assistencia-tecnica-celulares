@@ -1,5 +1,5 @@
 // TROQUE O NÚMERO ABAIXO PELO SEU WHATSAPP (com 55 + DDD + número)
-const TELEFONE_LOJA = "5588999999999";
+const TELEFONE_LOJA = "5588921683032";
 
 let carrinho = [];
 
