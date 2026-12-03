@@ -4,405 +4,168 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>TechCell | Acessórios e Assistência Técnica</title>
-    <style>
-        :root {
-            --primary: #2563eb;
-            --primary-dark: #1d4ed8;
-            --whatsapp: #25d366;
-            --whatsapp-dark: #1ebe5d;
-            --dark: #0f172a;
-            --light: #f8fafc;
-            --gray: #64748b;
-            --danger: #ef4444;
-        }
-
-        * {
-            margin: 0;
-            padding: 0;
-            box-sizing: border-box;
-            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
-        }
-
-        body {
-            background-color: var(--light);
-            color: var(--dark);
-            line-height: 1.6;
-        }
-
-        /* Cabeçalho */
-        header {
-            background-color: var(--dark);
-            color: white;
-            padding: 1rem 5%;
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            position: sticky;
-            top: 0;
-            z-index: 100;
-        }
-
-        .logo {
-            font-size: 1.5rem;
-            font-weight: bold;
-            color: #38bdf8;
-        }
-
-        .header-right {
-            display: flex;
-            align-items: center;
-            gap: 1.5rem;
-        }
-
-        nav a {
-            color: white;
-            text-decoration: none;
-            margin-left: 1.2rem;
-            font-size: 0.95rem;
-        }
-
-        nav a:hover {
-            color: #38bdf8;
-        }
-
-        /* Botão do Carrinho no Topo */
-        .cart-btn {
-            background-color: var(--primary);
-            color: white;
-            border: none;
-            padding: 0.5rem 1rem;
-            border-radius: 50px;
-            font-weight: bold;
-            cursor: pointer;
-            display: flex;
-            align-items: center;
-            gap: 0.5rem;
-            font-size: 0.95rem;
-            transition: background 0.2s;
-        }
-
-        .cart-btn:hover {
-            background-color: var(--primary-dark);
-        }
-
-        .cart-badge {
-            background-color: #ef4444;
-            color: white;
-            border-radius: 50%;
-            padding: 0.1rem 0.5rem;
-            font-size: 0.8rem;
-        }
-
-        /* Banner Principal */
-        .hero {
-            background: linear-gradient(135deg, #0f172a 0%, #1e3a8a 100%);
-            color: white;
-            text-align: center;
-            padding: 3.5rem 1.5rem;
-        }
-
-        .hero h1 {
-            font-size: 2.2rem;
-            margin-bottom: 1rem;
-        }
-
-        .hero p {
-            font-size: 1.1rem;
-            color: #cbd5e1;
-            max-width: 600px;
-            margin: 0 auto 2rem;
-        }
-
-        .btn-wpp {
-            display: inline-block;
-            background-color: var(--whatsapp);
-            color: white;
-            padding: 0.9rem 1.8rem;
-            border-radius: 50px;
-            text-decoration: none;
-            font-weight: bold;
-            font-size: 1rem;
-            transition: background 0.3s;
-        }
-
-        .btn-wpp:hover {
-            background-color: var(--whatsapp-dark);
-        }
-
-        /* Seções Gerais */
-        section {
-            padding: 3.5rem 5%;
-            max-width: 1200px;
-            margin: 0 auto;
-        }
-
-        h2 {
-            text-align: center;
-            font-size: 1.8rem;
-            margin-bottom: 2rem;
-            color: var(--dark);
-        }
-
-        /* Cards */
-        .grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
-            gap: 1.5rem;
-        }
-
-        .card {
-            background: white;
-            padding: 1.5rem;
-            border-radius: 12px;
-            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.05);
-            text-align: center;
-            border: 1px solid #e2e8f0;
-            display: flex;
-            flex-direction: column;
-            justify-content: space-between;
-        }
-
-        .card-icon {
-            font-size: 2.5rem;
-            margin-bottom: 0.8rem;
-        }
-
-        .card h3 {
-            margin-bottom: 0.5rem;
-            font-size: 1.2rem;
-        }
-
-        .card p {
-            color: var(--gray);
-            font-size: 0.95rem;
-            margin-bottom: 1rem;
-        }
-
-        .price {
-            display: block;
-            font-weight: bold;
-            color: var(--primary);
-            font-size: 1.2rem;
-            margin-bottom: 1rem;
-        }
-
-        .btn-card {
-            display: inline-block;
-            background-color: var(--primary);
-            color: white;
-            padding: 0.7rem 1.2rem;
-            border-radius: 8px;
-            text-decoration: none;
-            font-size: 0.95rem;
-            font-weight: 600;
-            border: none;
-            cursor: pointer;
-            width: 100%;
-            transition: background 0.2s;
-        }
-
-        .btn-card:hover {
-            background-color: var(--primary-dark);
-        }
-
-        /* Aba Lateral do Carrinho (Drawer) */
-        .cart-overlay {
-            position: fixed;
-            top: 0;
-            left: 0;
-            width: 100%;
-            height: 100%;
-            background: rgba(0,0,0,0.5);
-            display: none;
-            z-index: 200;
-        }
-
-        .cart-sidebar {
-            position: fixed;
-            top: 0;
-            right: -400px;
-            width: 100%;
-            max-width: 380px;
-            height: 100%;
-            background: white;
-            box-shadow: -4px 0 15px rgba(0,0,0,0.15);
-            z-index: 201;
-            transition: right 0.3s ease;
-            display: flex;
-            flex-direction: column;
-        }
-
-        .cart-sidebar.open {
-            right: 0;
-        }
-
-        .cart-header {
-            background-color: var(--dark);
-            color: white;
-            padding: 1.2rem;
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-        }
-
-        .close-cart {
-            background: none;
-            border: none;
-            color: white;
-            font-size: 1.5rem;
-            cursor: pointer;
-        }
-
-        .cart-items {
-            flex: 1;
-            padding: 1.2rem;
-            overflow-y: auto;
-        }
-
-        .cart-item {
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            border-bottom: 1px solid #e2e8f0;
-            padding-bottom: 0.8rem;
-            margin-bottom: 0.8rem;
-        }
-
-        .cart-item-info h4 {
-            font-size: 0.95rem;
-            margin-bottom: 0.2rem;
-        }
-
-        .cart-item-info span {
-            color: var(--primary);
-            font-weight: bold;
-            font-size: 0.9rem;
-        }
-
-        .cart-controls {
-            display: flex;
-            align-items: center;
-            gap: 0.5rem;
-        }
-
-        .qty-btn {
-            background: #e2e8f0;
-            border: none;
-            width: 26px;
-            height: 26px;
-            border-radius: 4px;
-            font-weight: bold;
-            cursor: pointer;
-        }
-
-        .qty-btn:hover {
-            background: #cbd5e1;
-        }
-
-        .cart-footer {
-            padding: 1.2rem;
-            border-top: 1px solid #e2e8f0;
-            background: #f8fafc;
-        }
-
-        .cart-total {
-            display: flex;
-            justify-content: space-between;
-            font-size: 1.2rem;
-            font-weight: bold;
-            margin-bottom: 1rem;
-        }
-
-        .cart-client-input {
-            width: 100%;
-            padding: 0.7rem;
-            border: 1px solid #cbd5e1;
-            border-radius: 6px;
-            margin-bottom: 0.8rem;
-            font-size: 0.95rem;
-        }
-
-        /* Formulário de Orçamento */
-        .orcamento-box {
-            background: white;
-            padding: 2rem;
-            border-radius: 12px;
-            box-shadow: 0 4px 10px rgba(0,0,0,0.06);
-            max-width: 600px;
-            margin: 0 auto;
-        }
-
-        .form-group {
-            margin-bottom: 1rem;
-        }
-
-        .form-group label {
-            display: block;
-            margin-bottom: 0.4rem;
-            font-weight: 600;
-        }
-
-        .form-group input, .form-group select {
-            width: 100%;
-            padding: 0.8rem;
-            border: 1px solid #cbd5e1;
-            border-radius: 8px;
-            font-size: 1rem;
-        }
-
-        .btn-submit {
-            width: 100%;
-            background-color: var(--whatsapp);
-            color: white;
-            border: none;
-            padding: 1rem;
-            border-radius: 8px;
-            font-size: 1.05rem;
-            font-weight: bold;
-            cursor: pointer;
-        }
-
-        .btn-submit:hover {
-            background-color: var(--whatsapp-dark);
-        }
-
-        /* Rodapé */
-        footer {
-            background-color: var(--dark);
-            color: #94a3b8;
-            text-align: center;
-            padding: 2rem 1rem;
-            margin-top: 3rem;
-            font-size: 0.9rem;
-        }
-
-        /* Aviso flutuante quando adiciona item */
-        .toast {
-            position: fixed;
-            bottom: 20px;
-            left: 50%;
-            transform: translateX(-50%);
-            background-color: var(--dark);
-            color: white;
-            padding: 0.8rem 1.5rem;
-            border-radius: 50px;
-            font-size: 0.9rem;
-            opacity: 0;
-            pointer-events: none;
-            transition: opacity 0.3s;
-            z-index: 300;
-        }
-
-        .toast.show {
-            opacity: 1;
-        }
-
-        @media (max-width: 650px) {
-            nav { display: none; }
-            .hero h1 { font-size: 1.7rem; }
-        }
-    </style>
+    <link rel="stylesheet" href="style.css">
 </head>
 <body>
 
     <header>
+        <div class="logo">📱 TechCell</div>
+        <div class="header-right">
+            <nav>
+                <a href="#servicos">Assistência</a>
+                <a href="#acessorios">Acessórios</a>
+                <a href="#orcamento">Orçamento</a>
+            </nav>
+            <button class="cart-btn" onclick="abrirCarrinho()">
+                🛒 Carrinho <span class="cart-badge" id="cart-count">0</span>
+            </button>
+        </div>
+    </header>
+
+    <div class="hero">
+        <h1>Seu Celular Novo de Novo!</h1>
+        <p>Conserto rápido na hora com garantia e os melhores acessórios para proteger e turbinar o seu aparelho.</p>
+        <a href="https://wa.me." target="_blank" class="btn-wpp">
+            💬 Falar no WhatsApp
+        </a>
+    </div>
+
+    <section id="servicos">
+        <h2>Assistência Técnica Especializada</h2>
+        <div class="grid">
+            <div class="card">
+                <div>
+                    <div class="card-icon">📲</div>
+                    <h3>Troca de Tela</h3>
+                    <p>Telas originais e primeira linha para iPhone, Samsung, Motorola e Xiaomi.</p>
+                </div>
+                <a href="https://wa.me." target="_blank" class="btn-card">Pedir Orçamento</a>
+            </div>
+            <div class="card">
+                <div>
+                    <div class="card-icon">🔋</div>
+                    <h3>Troca de Bateria</h3>
+                    <p>Seu celular descarrega rápido? Trocamos sua bateria em até 40 minutos.</p>
+                </div>
+                <a href="https://wa.me." target="_blank" class="btn-card">Pedir Orçamento</a>
+            </div>
+            <div class="card">
+                <div>
+                    <div class="card-icon">🔌</div>
+                    <h3>Conector e Placa</h3>
+                    <p>Reparo em conector de carga, aparelhos molhados e problemas de software.</p>
+                </div>
+                <a href="https://wa.me." target="_blank" class="btn-card">Pedir Orçamento</a>
+            </div>
+        </div>
+    </section>
+
+    <section id="acessorios">
+        <h2>Acessórios em Destaque</h2>
+        <div class="grid">
+            <div class="card">
+                <div>
+                    <div class="card-icon">🛡️</div>
+                    <h3>Película 3D / Privacidade</h3>
+                    <p>Proteção máxima contra quedas e arranhões com aplicação grátis na loja.</p>
+                </div>
+                <div>
+                    <span class="price">R$ 25,00</span>
+                    <button class="btn-card" onclick="adicionarAoCarrinho('Película 3D / Privacidade', 25.00)">+ Adicionar ao Carrinho</button>
+                </div>
+            </div>
+            <div class="card">
+                <div>
+                    <div class="card-icon">⚡</div>
+                    <h3>Carregador Turbo 20W</h3>
+                    <p>Fonte + Cabo Tipo-C ou Lightning com carregamento ultra rápido e seguro.</p>
+                </div>
+                <div>
+                    <span class="price">R$ 65,00</span>
+                    <button class="btn-card" onclick="adicionarAoCarrinho('Carregador Turbo 20W', 65.00)">+ Adicionar ao Carrinho</button>
+                </div>
+            </div>
+            <div class="card">
+                <div>
+                    <div class="card-icon">🎧</div>
+                    <h3>Fone Bluetooth TWS</h3>
+                    <p>Som potente, microfone para chamadas e estojo carregador portátil.</p>
+                </div>
+                <div>
+                    <span class="price">R$ 89,90</span>
+                    <button class="btn-card" onclick="adicionarAoCarrinho('Fone Bluetooth TWS', 89.90)">+ Adicionar ao Carrinho</button>
+                </div>
+            </div>
+            <div class="card">
+                <div>
+                    <div class="card-icon">📱</div>
+                    <h3>Capa Anti-Impacto</h3>
+                    <p>Modelos transparentes, silicone aveludado e carteira para vários aparelhos.</p>
+                </div>
+                <div>
+                    <span class="price">R$ 20,00</span>
+                    <button class="btn-card" onclick="adicionarAoCarrinho('Capa Anti-Impacto', 20.00)">+ Adicionar ao Carrinho</button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="orcamento">
+        <h2>Solicite um Orçamento Online</h2>
+        <div class="orcamento-box">
+            <form onsubmit="enviarWhatsApp(event)">
+                <div class="form-group">
+                    <label for="nome">Seu Nome</label>
+                    <input type="text" id="nome" placeholder="Ex: João Silva" required>
+                </div>
+                <div class="form-group">
+                    <label for="modelo">Marca e Modelo do Celular</label>
+                    <input type="text" id="modelo" placeholder="Ex: iPhone 13 ou Galaxy A54" required>
+                </div>
+                <div class="form-group">
+                    <label for="problema">O que você precisa?</label>
+                    <select id="problema">
+                        <option value="Troca de Tela">Troca de Tela</option>
+                        <option value="Troca de Bateria">Troca de Bateria</option>
+                        <option value="Conector de Carga">Conector de Carga</option>
+                        <option value="Celular Molhado / Não Liga">Celular Molhado / Não Liga</option>
+                        <option value="Outro Problema">Outro Problema</option>
+                    </select>
+                </div>
+                <button type="submit" class="btn-submit">Enviar Orçamento no WhatsApp 🚀</button>
+            </form>
+        </div>
+    </section>
+
+    <footer>
+        <p><strong>TechCell Acessórios e Assistência Técnica</strong></p>
+        <p>Rua Exemplo, 123 - Centro | Seg a Sáb: 08h às 18h</p>
+        <p style="margin-top: 10px;">© 2026 Todos os direitos reservados.</p>
+    </footer>
+
+    <!-- Aba Lateral do Carrinho -->
+    <div class="cart-overlay" id="cart-overlay" onclick="fecharCarrinho()"></div>
+    <div class="cart-sidebar" id="cart-sidebar">
+        <div class="cart-header">
+            <h3>🛒 Seu Carrinho</h3>
+            <button class="close-cart" onclick="fecharCarrinho()">✕</button>
+        </div>
+        <div class="cart-items" id="cart-items">
+            <p class="empty-msg">Seu carrinho está vazio.</p>
+        </div>
+        <div class="cart-footer">
+            <div class="cart-total">
+                <span>Total:</span>
+                <span>R$ <span id="cart-total">0,00</span></span>
+            </div>
+            <input type="text" id="cliente-carrinho" class="cart-client-input" placeholder="Seu nome (opcional)">
+            <button class="btn-submit" onclick="finalizarPedidoWhatsApp()">Finalizar Pedido no WhatsApp 💬</button>
+        </div>
+    </div>
+
+    <div class="toast" id="toast">Produto adicionado ao carrinho!</div>
+
+    <script src="script.js"></script>
+</body>
+</html>
+
